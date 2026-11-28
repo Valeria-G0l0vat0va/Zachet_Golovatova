@@ -26,7 +26,92 @@
 <a href="10_zapusk.html"><span class="n">10</span>Запуск</a>
 <a href="11_ekspluataciya.html"><span class="n">11</span>Эксплуатация</a>
 <a href="12_trassirovka.html"><span class="n">12</span>Сквозная трассировка</a>
-<span class="soon"><span class="n">13</span>Изменение требований<small>появится после получения CR</small></span>
+<a href="13_izmenenie.html"><span class="n">13</span>Изменение требований</a>
+</nav>
+</aside>
+<main id="main">
+<header class="hero">
+<p class="ch-num">Зачёт по курсу «Система от идеи до эксплуатации» · тема 6</p>
+<h1>Продовольственный банк</h1>
+<p class="lead">Магазины отдают продукты с истекающим сроком годности, НКО распределяют их нуждающимся, водители-волонтёры возят.</p>
+<div class="tag" role="note">
+<span class="tag-k">Годен до</span>
+<span class="tag-v">часы, а не дни</span>
+<span class="tag-n">Продукты портятся за часы, волонтёры могут отменить поездку в последний момент. Вся система строится вокруг этих двух фактов.</span>
+</div>
+</header>
+<section><h2>Исходные условия</h2>
+<dl class="facts">
+<dt>Тема</dt><dd>6. Продовольственный банк</dd>
+<dt>Суть</dt><dd>Магазины отдают продукты с истекающим сроком годности; НКО распределяют их нуждающимся; возят водители-волонтёры.</dd>
+<dt>Важно</dt><dd>Продукты портятся за часы; волонтёры могут отменить поездку в последний момент.</dd>
+<dt>Автор</dt><dd>Головатова Валерия</dd>
+<dt>Версия</dt><dd>v1.0</dd>
+</dl></section>
+<section><h2>Главы</h2>
+<div class="scroll"><table class="menu-table">
+<thead><tr><th>№</th><th>Глава</th><th>Что внутри</th><th>Статус</th></tr></thead>
+<tbody>
+<tr><td class="n">01</td><td><a href="01_start.html">Старт проекта</a></td><td>Цель, критерии успеха, стейкхолдеры, границы, риски</td><td><span class="pill">черновик</span></td></tr>
+<tr><td class="n">02</td><td><a href="02_trebovaniya.html">Требования</a></td><td>Интервью, бизнес-требования, US, NFR</td><td><span class="pill">черновик</span></td></tr>
+<tr><td class="n">03</td><td><a href="03_dekompoziciya.html">Декомпозиция</a></td><td>Дерево функций / карта историй, MVP</td><td><span class="pill">черновик</span></td></tr>
+<tr><td class="n">04</td><td><a href="04_process.html">Процесс</a></td><td>AS IS, TO BE, роли, исключения</td><td><span class="pill">черновик</span></td></tr>
+<tr><td class="n">05</td><td><a href="05_tz.html">Фрагмент ТЗ</a></td><td>Одна функция: поля, правила, ошибки, макет</td><td><span class="pill">черновик</span></td></tr>
+<tr><td class="n">06</td><td><a href="06_dannye.html">Данные</a></td><td>ER-модель, не-реляционное хранение, ПДн</td><td><span class="pill">черновик</span></td></tr>
+<tr><td class="n">07</td><td><a href="07_arhitektura.html">Архитектура</a></td><td>Компоненты, связи, отказы</td><td><span class="pill">черновик</span></td></tr>
+<tr><td class="n">08</td><td><a href="08_integracii.html">Интеграции и API</a></td><td>4–6 операций, одна внешняя интеграция</td><td><span class="pill">черновик</span></td></tr>
+<tr><td class="n">09</td><td><a href="09_testy.html">Тестирование</a></td><td>10 тест-кейсов, виды, DoD</td><td><span class="pill">черновик</span></td></tr>
+<tr><td class="n">10</td><td><a href="10_zapusk.html">Запуск</a></td><td>Стратегия, ОПЭ, go/no-go, откат</td><td><span class="pill">черновик</span></td></tr>
+<tr><td class="n">11</td><td><a href="11_ekspluataciya.html">Эксплуатация</a></td><td>SLA, OLA/UC, RPO/RTO, поддержка</td><td><span class="pill">черновик</span></td></tr>
+<tr><td class="n">12</td><td><a href="12_trassirovka.html">Сквозная трассировка</a></td><td>Связь US → правило → сущности → API → тесты → NFR</td><td><span class="pill">черновик</span></td></tr><tr class="soon-row"><td class="n">13</td><td>Изменение требований</td><td>Анализ CR: было / стало, влияние, решение</td><td><span class="pill off">после CR</span></td></tr>
+</tbody></table></div></section>
+<section><h2>Как читать этот сайт</h2>
+<p>Роли, сущности и идентификаторы во всех главах совпадают. Идентификаторы: US-01…US-08 — пользовательские истории, NFR-01…NFR-05 — нефункциональные требования, БТ-01… — бизнес-требования, BR-01… — бизнес-правила ТЗ, TC-01…TC-10 — тест-кейсы. Сводная связь между ними — в <a href="12_trassirovka.html">главе 12</a>.</p></section>
+
+<nav class="pn" aria-label="Соседние главы"><span></span><a href="01_start.html">Старт проекта →</a></nav>
+</main>
+</div>
+<script>
+var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');
+b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+</script>
+<script type="module">
+if(document.querySelector('.mermaid')){
+ const {default:mermaid}=await import('https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs');
+ mermaid.initialize({startOnLoad:false,theme:'neutral',securityLevel:'loose'});
+ await mermaid.run();
+}
+</script>
+</body>
+</html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Главная — Продовольственный банк</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<div class="shell">
+<aside class="side">
+<p class="brand"><a href="index.html">Продовольственный банк</a><small>Зачёт · Головатова Валерия</small></p>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu">Главы</button>
+<nav id="menu" aria-label="Главы">
+<a href="index.html" aria-current="page">Главная</a>
+<a href="01_start.html"><span class="n">01</span>Старт проекта</a>
+<a href="02_trebovaniya.html"><span class="n">02</span>Требования</a>
+<a href="03_dekompoziciya.html"><span class="n">03</span>Декомпозиция</a>
+<a href="04_process.html"><span class="n">04</span>Процесс</a>
+<a href="05_tz.html"><span class="n">05</span>Фрагмент ТЗ</a>
+<a href="06_dannye.html"><span class="n">06</span>Данные</a>
+<a href="07_arhitektura.html"><span class="n">07</span>Архитектура</a>
+<a href="08_integracii.html"><span class="n">08</span>Интеграции и API</a>
+<a href="09_testy.html"><span class="n">09</span>Тестирование</a>
+<a href="10_zapusk.html"><span class="n">10</span>Запуск</a>
+<a href="11_ekspluataciya.html"><span class="n">11</span>Эксплуатация</a>
+<a href="12_trassirovka.html"><span class="n">12</span>Сквозная трассировка</a>
+<a href="13_izmenenie.html"><span class="n">13</span>Изменение требований</a>
 </nav>
 </aside>
 <main id="main">
