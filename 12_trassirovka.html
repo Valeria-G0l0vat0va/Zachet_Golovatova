@@ -30,170 +30,145 @@
 </nav>
 </aside>
 <main id="main">
-<header class="ch-head"><p class="ch-num">Глава 12</p><h1>Сквозная трассировка</h1><p class="lead">Связь US → правило → сущности → API → тесты → NFR</p><p class="status"><span class="dot"></span>Раздел заполнен</p></header>
+<header class="ch-head"><p class="ch-num">Глава 12</p><h1>Сквозная трассировка</h1><p class="lead">Связь требований, данных, API и тестов</p><p class="status"><span class="dot"></span>Раздел заполнен</p></header>
+
 <section>
-<h2>Таблица трассировки</h2>
+  <h2>Матрица трассировки</h2>
+  <p>
+    Таблица показывает связь пользовательских историй (US) с бизнес-требованиями (BR),
+    сущностями базы данных (глава 06) и операциями API (глава 08).
+    Все названия сущностей и методов API приведены в точное соответствие с указанными главами.
+  </p>
 
-<p>
-Трассировка позволяет проверить полноту реализации требований
-FoodFlow и проследить связь между пользовательскими историями,
-бизнес-правилами, моделью данных, операциями API, тестами
-и нефункциональными требованиями.
-</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>US / Требование</th>
+          <th>Сущность (гл. 06)</th>
+          <th>Операция API (гл. 08)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>US-01. Регистрация предложения продуктов<br><small>(BR-01)</small></td>
+          <td><code>PRODUCT_OFFER</code></td>
+          <td><code>POST /api/offers</code></td>
+        </tr>
+        <tr>
+          <td>US-02. Проверка предложения продуктов<br><small>(BR-02)</small></td>
+          <td><code>PRODUCT_OFFER</code> <br><small>(изменение поля <code>status</code>)</small></td>
+          <td><code>GET /api/offers/{offer_id}</code></td>
+        </tr>
+        <tr>
+          <td>US-03. Распределение продуктов<br><small>(BR-02)</small></td>
+          <td><code>ALLOCATION</code></td>
+          <td><code>POST /api/allocations</code></td>
+        </tr>
+        <tr>
+          <td>US-04. Назначение доставки<br><small>(BR-03)</small></td>
+          <td><code>DELIVERY</code></td>
+          <td><code>POST /api/deliveries</code></td>
+        </tr>
+        <tr>
+          <td>US-05. Принятие задания водителем<br><small>(BR-03)</small></td>
+          <td><code>DELIVERY</code> <br><small>(изменение поля <code>status</code>)</small></td>
+          <td><code>PATCH /api/deliveries/{delivery_id}/status</code></td>
+        </tr>
+        <tr>
+          <td>US-06. Отмена и повторное назначение доставки<br><small>(BR-03, CR-1)</small></td>
+          <td><code>DELIVERY</code>, <code>DRIVER</code></td>
+          <td>
+            <code>PATCH /api/deliveries/{delivery_id}/status</code><br>
+            <code>PATCH /api/deliveries/{delivery_id}/assignment</code>
+          </td>
+        </tr>
+        <tr>
+          <td>US-07. Отслеживание статусов<br><small>(BR-04)</small></td>
+          <td><code>PRODUCT_OFFER</code>, <code>DELIVERY</code></td>
+          <td>
+            <code>GET /api/offers</code><br>
+            <code>PATCH /api/deliveries/{delivery_id}/status</code>
+          </td>
+        </tr>
+        <tr>
+          <td>US-08. Подтверждение передачи продуктов<br><small>(BR-04)</small></td>
+          <td><code>DELIVERY</code> <br><small>(изменение поля <code>status</code>)</small></td>
+          <td><code>PATCH /api/deliveries/{delivery_id}/status</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-<p>
-Для каждой пользовательской истории указаны связанные элементы
-проектирования и проверки. Изменение CR-1 уточняет существующую
-US-05: отмена и переназначение доставки описаны через правила
-CR-1-R1–CR-1-R5, API-операции и тесты TC-11–TC-13. Если требование
-изменяется, по таблице можно определить, какие части системы необходимо пересмотреть.
-</p>
-
-<div class="scroll">
-<table>
-<thead>
-<tr>
-<th>US</th>
-<th>Правило ТЗ</th>
-<th>Сущности</th>
-<th>Операция API</th>
-<th>Тест-кейсы</th>
-<th>NFR / метрика</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>US-01</td>
-<td>BR-TZ-01, BR-TZ-02, BR-TZ-03, BR-TZ-04, BR-TZ-05, BR-TZ-06</td>
-<td>ProductOffer, Store, User</td>
-<td>POST /api/offers</td>
-<td>TC-01–TC-09</td>
-<td>NFR-01 — корректность и проверка вводимых данных</td>
-</tr>
-<tr>
-<td>US-02</td>
-<td>Правила проверки и обработки предложения продуктов</td>
-<td>ProductOffer, Store</td>
-<td>GET /api/offers</td>
-<td>TC-01, TC-02, TC-08</td>
-<td>NFR-02 — время ответа при просмотре предложений</td>
-</tr>
-<tr>
-<td>US-03</td>
-<td>Правила распределения предложения между организациями</td>
-<td>ProductOffer, NGO, Allocation</td>
-<td>POST /api/allocations</td>
-<td>Проверка успешного распределения и отказа при недопустимых данных</td>
-<td>NFR-01 — целостность данных</td>
-</tr>
-<tr>
-<td>US-04</td>
-<td>Правила назначения доставки</td>
-<td>Allocation, Delivery, Volunteer</td>
-<td>POST /api/deliveries</td>
-<td>Проверка создания доставки и назначения волонтёра</td>
-<td>NFR-02 — время выполнения операции</td>
-</tr>
-<tr>
-<td>US-05</td>
-<td>Правила принятия и отмены доставки; CR-1-R1–CR-1-R5 — статус «Требует переназначения», уведомление координатора, назначение доступного волонтёра и сохранение истории</td>
-<td>Delivery, Volunteer, User / Coordinator</td>
-<td>PATCH /api/deliveries/{delivery_id}/status; PATCH /api/deliveries/{delivery_id}/assignment</td>
-<td>Проверка принятия и отмены доставки; TC-11 — отмена; TC-12 — успешное переназначение; TC-13 — отказ при недоступном волонтёре</td>
-<td>NFR-01 — корректность и согласованность изменения состояния; отсутствие нескольких активных назначений</td>
-</tr>
-<tr>
-<td>US-06</td>
-<td>Правила подтверждения передачи продуктов</td>
-<td>Delivery, Allocation, ProductOffer</td>
-<td>PATCH /api/deliveries/{id}</td>
-<td>Проверка подтверждения завершённой доставки</td>
-<td>NFR-01 — сохранность и согласованность данных</td>
-</tr>
-<tr>
-<td>US-07</td>
-<td>Правила уведомления участников о событиях</td>
-<td>User, Notification</td>
-<td>POST /api/notifications</td>
-<td>Проверка формирования и доставки уведомления</td>
-<td>NFR-03 — своевременность уведомлений</td>
-</tr>
-<tr>
-<td>US-08</td>
-<td>Правила управления пользователями и ролями</td>
-<td>User, Role</td>
-<td>POST /api/users; PATCH /api/users/{id}</td>
-<td>TC-10 — проверка прав доступа</td>
-<td>NFR-04 — безопасность и разграничение доступа</td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<p>
-Обозначения сущностей и операций API в таблице должны соответствовать
-фактической модели данных и спецификации API, приведённым в главах 06
-и 08. Если операция реализуется другим методом или путём, в таблице
-указывается её фактическое название.
-</p>
-</section>
-<section>
-<h2>Пояснения к пустым ячейкам</h2>
-
-<p>
-В таблице трассировки не должно оставаться необъяснённых пустых ячеек.
-Если для требования отсутствует соответствующий элемент, это означает,
-что он не предусмотрен в текущем объёме проекта либо требует уточнения.
-</p>
-
-<table>
-<thead>
-<tr>
-<th>Элемент</th>
-<th>Пояснение</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Правило ТЗ</td>
-<td>Если отдельное правило не выделено, требование реализуется на основании пользовательской истории и критериев её приёмки.</td>
-</tr>
-<tr>
-<td>Сущность</td>
-<td>Если отдельная сущность не требуется, данные обрабатываются существующими сущностями модели.</td>
-</tr>
-<tr>
-<td>Операция API</td>
-<td>Если отдельная операция не предусмотрена, функциональность выполняется в рамках существующего API-метода.</td>
-</tr>
-<tr>
-<td>Тест-кейс</td>
-<td>Если тест-кейс отсутствует, необходимо добавить проверку соответствующего требования.</td>
-</tr>
-<tr>
-<td>NFR / метрика</td>
-<td>Если нефункциональное требование не связано с пользовательской историей напрямую, указывается общее системное NFR или соответствующая метрика.</td>
-</tr>
-</tbody>
-</table>
-
-<h3>Вывод</h3>
-
-<p>
-Сквозная трассировка обеспечивает связь между требованиями,
-проектными решениями и проверками FoodFlow. Она позволяет определить,
-какие элементы системы затрагиваются при изменении пользовательской
-истории, а также проверить, что требования имеют соответствующие
-правила реализации, операции и тесты.
-</p>
-
-<p>
-Таблица трассировки используется как инструмент контроля полноты
-проекта и подготовки системы к тестированию и выпуску.
-</p>
+  <p>
+    <em>Примечание:</em> для US-02, US-05, US-06, US-07 и US-08 используются те же сущности,
+    что и для основных операций (создание предложения и доставки), так как данные истории
+    представляют собой изменение статусов уже существующих записей, а не создание новых
+    сущностей в базе данных. Методы API также строго соответствуют спецификации из главы 08.
+  </p>
 </section>
 
-<nav class="pn" aria-label="Соседние главы"><a href="11_ekspluataciya.html">← Эксплуатация</a><span></span></nav>
+<section>
+  <h2>Трассировка изменения CR-1</h2>
+  <p>
+    Внедрение изменения CR-1 (отмена доставки волонтёром и повторное назначение)
+    затрагивает ряд сущностей и операций. Таблица ниже показывает, как требования
+    CR-1 связаны с бизнес-логикой, данными и тестами.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Правило</th>
+          <th>Сущность (гл. 06)</th>
+          <th>Операция API (гл. 08)</th>
+          <th>Тест-кейс (гл. 09)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>CR-1-R1. Отмена переводит доставку в статус «Требует переназначения»</td>
+          <td><code>DELIVERY</code> <br><small>(поле <code>status</code>)</small></td>
+          <td><code>PATCH /api/deliveries/{delivery_id}/status</code></td>
+          <td>TC-11</td>
+        </tr>
+        <tr>
+          <td>CR-1-R2. Уведомление координатора об отмене</td>
+          <td>Не хранится отдельно <br><small>(событие, фиксируется в журнале)</small></td>
+          <td>Возврат состояния в <code>PATCH .../status</code></td>
+          <td>TC-11</td>
+        </tr>
+        <tr>
+          <td>CR-1-R3. Назначение только доступного волонтёра</td>
+          <td><code>DRIVER</code> <br><small>(поле <code>availability</code>)</small></td>
+          <td><code>PATCH /api/deliveries/{delivery_id}/assignment</code> <br><small>(ошибка 409)</small></td>
+          <td>TC-13</td>
+        </tr>
+        <tr>
+          <td>CR-1-R4. Обновление назначения и уведомление нового волонтёра</td>
+          <td><code>DELIVERY</code> <br><small>(поля <code>driver_id</code>, <code>status</code>)</small></td>
+          <td><code>PATCH /api/deliveries/{delivery_id}/assignment</code></td>
+          <td>TC-12</td>
+        </tr>
+        <tr>
+          <td>CR-1-R5. Сохранение истории назначения и отмены</td>
+          <td><code>DELIVERY</code> <br><small>(изменение записи без создания дублей)</small></td>
+          <td><code>PATCH /api/deliveries/{delivery_id}/assignment</code></td>
+          <td>TC-12</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Изменение CR-1 отслеживается в GitLab/GitHub как <strong>Issue #13</strong>.
+    Закрытие задачи производится автоматически при слиянии MR, содержащего
+    ключевое слово <code>Closes #13</code>.
+  </p>
+</section>
+
+<nav class="pn" aria-label="Соседние главы"><a href="11_ekspluataciya.html">← Эксплуатация</a><a href="13_izmenenie.html">Изменение требований →</a></nav>
 </main>
 </div>
 <script>
