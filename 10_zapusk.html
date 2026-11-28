@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Запуск — Продовольственный банк</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<div class="shell">
+<aside class="side">
+<p class="brand"><a href="index.html">Продовольственный банк</a><small>Зачёт · Головатова Валерия</small></p>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu">Главы</button>
+<nav id="menu" aria-label="Главы">
+<a href="index.html">Главная</a>
+<a href="01_start.html"><span class="n">01</span>Старт проекта</a>
+<a href="02_trebovaniya.html"><span class="n">02</span>Требования</a>
+<a href="03_dekompoziciya.html"><span class="n">03</span>Декомпозиция</a>
+<a href="04_process.html"><span class="n">04</span>Процесс</a>
+<a href="05_tz.html"><span class="n">05</span>Фрагмент ТЗ</a>
+<a href="06_dannye.html"><span class="n">06</span>Данные</a>
+<a href="07_arhitektura.html"><span class="n">07</span>Архитектура</a>
+<a href="08_integracii.html"><span class="n">08</span>Интеграции и API</a>
+<a href="09_testy.html"><span class="n">09</span>Тестирование</a>
+<a href="10_zapusk.html" aria-current="page"><span class="n">10</span>Запуск</a>
+<a href="11_ekspluataciya.html"><span class="n">11</span>Эксплуатация</a>
+<a href="12_trassirovka.html"><span class="n">12</span>Сквозная трассировка</a>
+<span class="soon"><span class="n">13</span>Изменение требований<small>появится после получения CR</small></span>
+</nav>
+</aside>
+<main id="main">
+<header class="ch-head"><p class="ch-num">Глава 10</p><h1>Запуск</h1><p class="lead">Стратегия, ОПЭ, go/no-go, откат</p><p class="status"><span class="dot"></span>Черновик: раздел ещё не заполнен</p></header>
+<section><h2>Стратегия запуска</h2><p class="todo">Большой взрыв, поэтапный или пилот — и почему.</p></section>
+<section><h2>ОПЭ и критерии go / no-go</h2><p class="todo">Измеримые критерии.</p></section>
+<section><h2>План запуска</h2><p class="todo">Шаги, точка невозврата.</p></section>
+<section><h2>План отката и миграция данных</h2><p class="todo">Условия отката, что с данными.</p></section>
+
+<nav class="pn" aria-label="Соседние главы"><a href="09_testy.html">← Тестирование</a><a href="11_ekspluataciya.html">Эксплуатация →</a></nav>
+</main>
+</div>
+<script>
+var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');
+b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+</script>
+<script type="module">
+if(document.querySelector('.mermaid')){
+ const {default:mermaid}=await import('https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs');
+ mermaid.initialize({startOnLoad:false,theme:'neutral',securityLevel:'loose'});
+ await mermaid.run();
+}
+</script>
+</body>
+</html>
