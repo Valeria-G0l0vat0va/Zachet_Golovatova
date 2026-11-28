@@ -2,7 +2,7 @@
 
 - **ФИО:** Головатова Валерия
 - **Тема:** 6. Продовольственный банк
-- **Сайт:** https://<логин>.github.io/zachet-<фамилия>/](https://valeria-g0l0vat0va.github.io/Zachet_Golovatova/)
+- **Сайт:** https://valeria-g0l0vat0va.github.io/Zachet_Golovatova/
 
 ## Журнал версий
 
